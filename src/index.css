@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabesque: "Amiri", "Alexandria", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+html[data-accent="red"],
+html[data-accent="emerald"] {
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+  --accent-panel-start: rgba(127, 17, 29, 0.72);
+  --accent-panel-mid: rgba(15, 23, 42, 0.62);
+  --accent-panel-end: rgba(24, 10, 14, 0.76);
+}
+
+html[data-accent="amber"] {
+  --color-red-50: #fffbeb;
+  --color-red-100: #fef3c7;
+  --color-red-200: #fde68a;
+  --color-red-300: #fcd34d;
+  --color-red-400: #fbbf24;
+  --color-red-500: #f59e0b;
+  --color-red-600: #d97706;
+  --color-red-700: #b45309;
+  --color-red-800: #92400e;
+  --color-red-900: #78350f;
+  --color-red-950: #451a03;
+  --accent-panel-start: rgba(146, 64, 14, 0.74);
+  --accent-panel-mid: rgba(28, 25, 23, 0.62);
+  --accent-panel-end: rgba(38, 22, 6, 0.76);
+}
+
+html[data-accent="cobalt"] {
+  --color-red-50: #eff6ff;
+  --color-red-100: #dbeafe;
+  --color-red-200: #bfdbfe;
+  --color-red-300: #93c5fd;
+  --color-red-400: #60a5fa;
+  --color-red-500: #3b82f6;
+  --color-red-600: #2563eb;
+  --color-red-700: #1d4ed8;
+  --color-red-800: #1e40af;
+  --color-red-900: #1e3a8a;
+  --color-red-950: #172554;
+  --accent-panel-start: rgba(30, 58, 138, 0.74);
+  --accent-panel-mid: rgba(15, 23, 42, 0.62);
+  --accent-panel-end: rgba(12, 20, 44, 0.76);
+}
+
+@layer base {
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-arabesque {
+    font-family: var(--font-arabesque);
+  }
+
+  /* Authentic Moroccan Fassi Zellige mosaic background — clearly visible yet legible */
+  .arabesque-pattern {
+    background-image:
+      linear-gradient(rgba(250, 248, 244, 0.78), rgba(250, 248, 244, 0.78)),
+      url('/assets/aistudio/image_fa32b506.png');
+    background-size: auto, 340px auto;
+    background-repeat: repeat, repeat;
+    background-position: center, center;
+    background-attachment: fixed;
+  }
+
+  .dark .arabesque-pattern {
+    background-image:
+      linear-gradient(rgba(10, 11, 13, 0.72), rgba(10, 11, 13, 0.72)),
+      url('/assets/aistudio/image_fa32b506.png');
+    background-size: auto, 340px auto;
+    background-repeat: repeat, repeat;
+    background-position: center, center;
+    background-attachment: fixed;
+  }
+
+  /* Crisp horizontal Fassi zellige ribbon band */
+  .zellige-frieze {
+    height: 12px;
+    background-image: url('/assets/aistudio/image_fa32b506.png');
+    background-repeat: repeat-x;
+    background-size: 280px auto;
+    background-position: center 48%;
+  }
+
+  /* Rich Fassi zellige panel backdrop driven by active accent palette */
+  .zellige-panel {
+    background-image:
+      linear-gradient(135deg, var(--accent-panel-start), var(--accent-panel-mid), var(--accent-panel-end)),
+      url('/assets/aistudio/image_fa32b506.png');
+    background-size: cover, 360px auto;
+    background-repeat: no-repeat, repeat;
+    background-position: center, center;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(113, 113, 122, 0.35);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(113, 113, 122, 0.6);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

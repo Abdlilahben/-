@@ -1,0 +1,285 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record isolating PII such as email.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Public creator channel profile with no PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 50, "pattern": "^[a-zA-Z0-9_\\-\\.]+$" },
+        "bio": { "type": "string", "maxLength": 600 },
+        "avatarColor": { "type": "string", "maxLength": 24 },
+        "avatarInitials": { "type": "string", "maxLength": 6 },
+        "bannerTheme": { "type": "string", "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "watermarkUrl": { "type": "string", "maxLength": 600 },
+        "allowMessages": { "type": "boolean" },
+        "onboardingCompleted": { "type": "boolean" },
+        "interests": { "type": "array" },
+        "subscribersCount": { "type": "number" },
+        "videosCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "displayName", "handle", "bio", "avatarColor",
+        "avatarInitials", "bannerTheme", "allowMessages",
+        "onboardingCompleted", "interests", "subscribersCount",
+        "videosCount", "createdAt", "updatedAt"
+      ]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Real user-uploaded ArabTube video or Short metadata document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channelId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channelName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "channelHandle": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "maxLength": 40 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailVariant": { "type": "string", "maxLength": 40 },
+        "watermarkUrl": { "type": "string", "maxLength": 600 },
+        "duration": { "type": "string", "maxLength": 16 },
+        "durationSeconds": { "type": "number" },
+        "isShort": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "private", "draft", "scheduled"] },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "endScreenVideoId": { "type": "string", "maxLength": 128 },
+        "tags": { "type": "array" },
+        "viewsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "dislikesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "channelId", "channelName", "channelHandle",
+        "title", "description", "category", "videoUrl", "thumbnailUrl",
+        "thumbnailVariant", "duration", "durationSeconds", "isShort",
+        "visibility", "scheduledFor", "endScreenVideoId", "tags",
+        "viewsCount", "likesCount", "dislikesCount", "commentsCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Public comment or meme reply on a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorInitials": { "type": "string", "maxLength": 6 },
+        "authorColor": { "type": "string", "maxLength": 24 },
+        "text": { "type": "string", "maxLength": 1500 },
+        "memeId": { "type": "string", "maxLength": 40 },
+        "memeUrl": { "type": "string", "maxLength": 600 },
+        "parentCommentId": { "type": "string", "maxLength": 128 },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "videoId", "ownerId", "authorName", "authorInitials",
+        "authorColor", "text", "memeId", "memeUrl",
+        "parentCommentId", "likesCount", "createdAt", "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between a viewer and a channel owner.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "recipientChannelId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "maxLength": 80 },
+        "recipientAvatarColor": { "type": "string", "maxLength": 24 },
+        "recipientInitials": { "type": "string", "maxLength": 6 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "senderAvatarColor": { "type": "string", "maxLength": 24 },
+        "senderInitials": { "type": "string", "maxLength": 6 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantIds", "recipientChannelId", "recipientName",
+        "recipientAvatarColor", "recipientInitials", "senderId",
+        "senderName", "senderAvatarColor", "senderInitials",
+        "lastMessageText", "createdAt", "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Single message inside a direct conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "text", "createdAt"]
+    },
+    "HistoryItem": {
+      "title": "HistoryItem",
+      "description": "User watch history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailVariant": { "type": "string", "maxLength": 40 },
+        "duration": { "type": "string", "maxLength": 16 },
+        "isShort": { "type": "boolean" },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "watchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "videoId", "title", "channelId", "channelName",
+        "thumbnailUrl", "thumbnailVariant", "duration", "isShort",
+        "progressSeconds", "durationSeconds", "watchedAt"
+      ]
+    },
+    "SavedVideoItem": {
+      "title": "SavedVideoItem",
+      "description": "User Watch Later saved video entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailVariant": { "type": "string", "maxLength": 40 },
+        "duration": { "type": "string", "maxLength": 16 },
+        "isShort": { "type": "boolean" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "videoId", "title", "channelId", "channelName",
+        "thumbnailUrl", "thumbnailVariant", "duration", "isShort", "addedAt"
+      ]
+    },
+    "VideoReaction": {
+      "title": "VideoReaction",
+      "description": "User like or dislike reaction for a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "reaction": { "type": "string", "enum": ["like", "dislike"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailVariant": { "type": "string", "maxLength": 40 },
+        "duration": { "type": "string", "maxLength": 16 },
+        "isShort": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "videoId", "reaction", "title", "channelId", "channelName",
+        "thumbnailUrl", "thumbnailVariant", "duration", "isShort", "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User channel subscription record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "channelHandle": { "type": "string", "maxLength": 50 },
+        "avatarColor": { "type": "string", "maxLength": 24 },
+        "avatarInitials": { "type": "string", "maxLength": 6 },
+        "notificationsEnabled": { "type": "boolean" },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "channelId", "channelName", "channelHandle",
+        "avatarColor", "avatarInitials", "notificationsEnabled", "subscribedAt"
+      ]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User playlist metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["private", "public"] },
+        "itemCount": { "type": "number" },
+        "coverThumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "title", "description", "visibility",
+        "itemCount", "coverThumbnailUrl", "createdAt", "updatedAt"
+      ]
+    },
+    "PlaylistItem": {
+      "title": "PlaylistItem",
+      "description": "Video entry inside a user playlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "playlistId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "maxLength": 80 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailVariant": { "type": "string", "maxLength": 40 },
+        "duration": { "type": "string", "maxLength": 16 },
+        "isShort": { "type": "boolean" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "playlistId", "videoId", "title", "channelId", "channelName",
+        "thumbnailUrl", "thumbnailVariant", "duration", "isShort", "addedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Private user PII document restricted strictly to owner." },
+    "/channels/{channelId}": { "schema": { "$ref": "#/entities/Channel" }, "description": "Public creator channels with zero PII." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/Video" }, "description": "Real user-uploaded ArabTube videos and Shorts." },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Public comments with optional memes." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Direct messaging conversations between viewers and consenting channel owners." },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Private messages inside a conversation." },
+    "/users/{userId}/history/{videoId}": { "schema": { "$ref": "#/entities/HistoryItem" }, "description": "Private watch history per user." },
+    "/users/{userId}/watchLater/{videoId}": { "schema": { "$ref": "#/entities/SavedVideoItem" }, "description": "Private Watch Later collection per user." },
+    "/users/{userId}/likes/{videoId}": { "schema": { "$ref": "#/entities/VideoReaction" }, "description": "Private like/dislike state per user." },
+    "/users/{userId}/subscriptions/{channelId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "Private subscriptions list per user." },
+    "/users/{userId}/playlists/{playlistId}": { "schema": { "$ref": "#/entities/Playlist" }, "description": "User playlists metadata." },
+    "/users/{userId}/playlists/{playlistId}/items/{videoId}": { "schema": { "$ref": "#/entities/PlaylistItem" }, "description": "Videos saved inside a user playlist." }
+  }
+}
